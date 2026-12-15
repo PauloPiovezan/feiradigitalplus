@@ -5,7 +5,7 @@ import express from 'express';
 
 import { listingRouter } from './routers/listingsRoutes.ts';
 
-const PORT = process.env.PORT || 5555;
+const PORT = Number(process.env.PORT) || 5555;
 
 const app = express();
 app.use(cors({origin: 'http://localhost:5173', credentials: true}));
@@ -16,4 +16,4 @@ app.use('/api/listings', listingRouter);
 
 
 
-app.listen(PORT, () => {console.log("SERVER RUNNING ON PORT " + PORT)})
+app.listen(PORT,'0.0.0.0', () => {console.log("SERVER RUNNING ON PORT " + PORT)})
