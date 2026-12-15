@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+
+@theme {
+
+  --color-brand-bg : #F5F4EF;
+  --color-brand-surface : #FFFFFF;
+  --color-brand-green : #244B38;
+  --color-brand-accent : #D58B57;
+  --color-brand-muted: #657568;
+
+}
+@utility no-scrollbar {
+  -ms-overflow-style: none;  
+  scrollbar-width: none;     
+  &::-webkit-scrollbar {
+    display: none;           
+  }
+}
