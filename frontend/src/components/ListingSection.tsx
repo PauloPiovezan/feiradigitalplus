@@ -15,7 +15,7 @@ interface Listing{
 
 export default function ListingSection({title} : {title : string}){
 
-    const {data, isLoading, isError} = useQuery({
+    const {data, isLoading} = useQuery({
         queryKey: ['featured'],
         queryFn : async () => {
             const res = await api.get('/listings', {params: {limit : 8}});
