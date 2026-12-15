@@ -20,13 +20,19 @@ export default function ListingSection({title} : {title : string}){
     const[error, setError] = useState(false);
     const[errormsg, setErrormsg] = useState('');
 
-    const {data, isLoading} = useQuery({
+    const {data, isLoading, isError} = useQuery({
         queryKey: ['featured'],
         queryFn : async () => {
             const res = await api.get('/listings', {params: {limit : 8}});
             return res.data;
         }   
     })
+
+    if (isError){
+
+        setErrormsg('An error occured!')
+    }
+
 return(
     <div className="bg-brand-bg flex flex-col gap-2 w-screen">
         {error ? <ErrorPopup message={errormsg} setError={setError}></ErrorPopup> : null}
