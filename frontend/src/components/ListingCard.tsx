@@ -37,7 +37,7 @@ export default function ListingCard({id} : {id : string}){
         <div className="bg-brand-surface flex flex-col items-start p-4 h-48 border gap-5 border-gray-200 rounded-b-3xl w-full">
             <div className="flex flex-col ">
             { isPending ? <h3 className="text-left line-clamp-1 max-w-full text-brand-green font-bold h-4 w-30 bg-gray-200 rounded-3xl"></h3> : <h3 className="text-left line-clamp-1 max-w-full text-brand-green font-bold">{data?.title}</h3>}
-            {isPending? <p className="text-left line-clamp-2 max-w-full rounded-3xl text-brand-muted h-4 w-40 bg-gray-200"></p>  : <p className="text-left line-clamp-2 max-w-full text-brand-muted">{data?.description}</p>}
+            {isPending? <p className="text-left line-clamp-2 max-w-full rounded-3xl text-brand-muted h-4 w-40 bg-gray-200"></p>  : <p className="text-left line-clamp-1 max-w-full text-brand-muted">{data?.description}</p>}
             </div>
             <div className="flex flex-row w-full justify-between items-center border-t border-gray-200 pt-8">
                 <span className="text-brand-muted text-3xl">R${data?.price}</span>
