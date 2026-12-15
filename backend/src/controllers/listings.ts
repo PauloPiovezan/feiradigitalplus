@@ -10,8 +10,8 @@ const newListingSchema = z.object({
 
     title : z.string().trim().min(1,"Missing Title").max(100, "Title is too long"),
     description : z.string().trim().min(1,"Missing Description").max(500, "Description is too long"),
-    price : z.string(),
-    picurl : z.string().trim(),
+    price : z.string().trim().min(1,"Missing Price"),
+    picurl : z.string().trim().min(1, "Missing Picture URL"),
     stock : z.number("Stock must be a number").positive("Stock must be larger than zero")
 
 

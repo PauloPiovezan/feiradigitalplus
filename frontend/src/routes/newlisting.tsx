@@ -30,7 +30,7 @@ function RouteComponent() {
         
         try {
         
-        const res = await api.post('/listings',{...listing,stock : parseInt(listing.stock)});
+        const res = await api.post('/listings',{...listing, stock : listing.stock !== '' ? 0 : parseInt(listing.stock)});
         if (res.status == 201){
 
             await navigate({to:'/storefront'})
@@ -41,8 +41,14 @@ function RouteComponent() {
             setError(true);
             if (axios.isAxiosError(err)){
             
+            if (err.status == 404){
+                
+                setErrormsg("Lost connection to server");
+                
+            }
+            else {
             setErrormsg(err.response?.data?.err || "Lost connection to server") 
-
+                }
             }
             else{
                 setErrormsg("An error occurred!")
