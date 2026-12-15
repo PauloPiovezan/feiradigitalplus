@@ -8,7 +8,7 @@ import { listingRouter } from './routers/listingsRoutes.ts';
 const PORT = Number(process.env.PORT) || 5555;
 
 const app = express();
-app.use(cors({origin: 'http://localhost:5173', credentials: true}));
+app.use(cors({origin: 'https://feiradigitalplus.vercel.app/', credentials: true}));
 app.use(express.json());
 
 
