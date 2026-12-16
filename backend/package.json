@@ -9,7 +9,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "contract:emit": "prisma contract emit",
-    "dev": "node src/index.ts",
+    "dev": "node src/index.ts --watch",
     "start": "node src/index.ts"
   },
   "dependencies": {

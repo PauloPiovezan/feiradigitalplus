@@ -1,14 +1,5 @@
+import type { Listing, newListing } from "@/types/types";
 
-
-interface Listing{
-
-    title : string,
-    description : string,
-    price : string,
-    picurl : string,
-    stock : string,
-
-}
 
 
 function ensurePrice(rawValue:string) : string{
@@ -30,7 +21,7 @@ function ensureNumber(rawValue:string) : string {
 
 
 
-export function ListingForm({listing, onChange, submit} : {listing: Listing, onChange : (listing : Listing) => void, submit : (listing : Listing) => void}){
+export function ListingForm({listing, onChange, submit} : {listing: newListing, onChange : (listing : newListing) => void, submit : (listing : newListing) => void}){
 //This function calls the setListing in the parent route to update the preview listing, visible only on desktop
     function handleChange(field : keyof Listing, value:string) {
 

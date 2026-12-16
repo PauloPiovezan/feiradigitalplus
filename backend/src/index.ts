@@ -9,7 +9,8 @@ import { globalErrorHandler } from './middleware/globalErrorHandler.ts';
 const PORT = Number(process.env.PORT) || 5555;
 
 const app = express();
-app.use(cors({origin: 'https://feiradigitalplus.vercel.app', credentials: true}));
+//
+app.use(cors({origin : process.env.ORIGIN_URL, credentials: true}));
 app.use(express.json());
 
 
