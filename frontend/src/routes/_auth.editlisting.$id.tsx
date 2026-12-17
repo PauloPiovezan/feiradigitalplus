@@ -2,11 +2,11 @@ import ListingCardPreview from '@/components/ListingCardPreview';
 import { ListingForm } from '@/components/ListingForm';
 import { useErrorPopup } from '@/context/GlobalErrorProvider';
 import { api } from '@/lib/api';
-import type { Listing, newListing } from '@/types/types';
+import type { newListing } from '@/types/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import axios from 'axios';
-import { useState, type Dispatch, type SetStateAction } from 'react';
+import { useState} from 'react';
 
 export const Route = createFileRoute('/_auth/editlisting/$id')({
   component: RouteComponent,
