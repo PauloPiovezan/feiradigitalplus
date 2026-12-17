@@ -1,13 +1,13 @@
 # FEIRA DIGITAL +
 ### Currently (very) MVP
-#### ver 0.0.1
+#### ver 0.0.2
 ---
 ## Current Features :
 - Storefront page 
 - Create Listings page
-
-## Upcoming Features :
 - Users (hashed passwords & JWT Auth)
+## Upcoming Features :
+
 - Deleting Listings
 - Editing Listings
 - Image Uploads

@@ -8,7 +8,7 @@ import axios from 'axios'
 import { useState } from 'react'
 
 
-export const Route = createFileRoute('/newlisting')({
+export const Route = createFileRoute('/_auth/newlisting')({
   component: RouteComponent,
 })
 
@@ -20,7 +20,7 @@ function RouteComponent() {
         
         try {
         
-        const res = await api.post('/listings',{...listing, stock : listing.stock !== '' ? parseInt(listing.stock) : 0 });
+        const res = await api.post('/api/listings',{...listing, stock : listing.stock !== '' ? parseInt(listing.stock) : 0 });
         if (res.status == 201){
 
             await navigate({to:'/storefront'})

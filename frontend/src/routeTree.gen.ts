@@ -9,86 +9,152 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as NewlistingRouteImport } from './routes/newlisting'
-import { Route as StorefrontRouteImport } from './routes/storefront'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as AuthIndexRouteImport } from './routes/_auth.index'
+import { Route as AuthNewlistingRouteImport } from './routes/_auth.newlisting'
+import { Route as AuthStorefrontRouteImport } from './routes/_auth.storefront'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthIndexRoute = AuthIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
-const NewlistingRoute = NewlistingRouteImport.update({
+const AuthNewlistingRoute = AuthNewlistingRouteImport.update({
   id: '/newlisting',
   path: '/newlisting',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
-const StorefrontRoute = StorefrontRouteImport.update({
+const AuthStorefrontRoute = AuthStorefrontRouteImport.update({
   id: '/storefront',
   path: '/storefront',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/newlisting': typeof NewlistingRoute
-  '/storefront': typeof StorefrontRoute
+  '/': typeof AuthIndexRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/newlisting': typeof AuthNewlistingRoute
+  '/storefront': typeof AuthStorefrontRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/newlisting': typeof NewlistingRoute
-  '/storefront': typeof StorefrontRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/newlisting': typeof AuthNewlistingRoute
+  '/storefront': typeof AuthStorefrontRoute
+  '/': typeof AuthIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/newlisting': typeof NewlistingRoute
-  '/storefront': typeof StorefrontRoute
+  '/_auth': typeof AuthRouteWithChildren
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/_auth/newlisting': typeof AuthNewlistingRoute
+  '/_auth/storefront': typeof AuthStorefrontRoute
+  '/_auth/': typeof AuthIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/newlisting' | '/storefront'
+  fullPaths: '/' | '/login' | '/signup' | '/newlisting' | '/storefront'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/newlisting' | '/storefront'
-  id: '__root__' | '/' | '/newlisting' | '/storefront'
+  to: '/login' | '/signup' | '/newlisting' | '/storefront' | '/'
+  id:
+    | '__root__'
+    | '/_auth'
+    | '/login'
+    | '/signup'
+    | '/_auth/newlisting'
+    | '/_auth/storefront'
+    | '/_auth/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  NewlistingRoute: typeof NewlistingRoute
-  StorefrontRoute: typeof StorefrontRoute
+  AuthRoute: typeof AuthRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/': {
+      id: '/_auth/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthIndexRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/newlisting': {
-      id: '/newlisting'
+    '/_auth/newlisting': {
+      id: '/_auth/newlisting'
       path: '/newlisting'
       fullPath: '/newlisting'
-      preLoaderRoute: typeof NewlistingRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthNewlistingRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/storefront': {
-      id: '/storefront'
+    '/_auth/storefront': {
+      id: '/_auth/storefront'
       path: '/storefront'
       fullPath: '/storefront'
-      preLoaderRoute: typeof StorefrontRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthStorefrontRouteImport
+      parentRoute: typeof AuthRoute
     }
   }
 }
 
+interface AuthRouteChildren {
+  AuthNewlistingRoute: typeof AuthNewlistingRoute
+  AuthStorefrontRoute: typeof AuthStorefrontRoute
+  AuthIndexRoute: typeof AuthIndexRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthNewlistingRoute: AuthNewlistingRoute,
+  AuthStorefrontRoute: AuthStorefrontRoute,
+  AuthIndexRoute: AuthIndexRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  NewlistingRoute: NewlistingRoute,
-  StorefrontRoute: StorefrontRoute,
+  AuthRoute: AuthRouteWithChildren,
+  LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,11 @@
+import dotenv from 'dotenv'
+dotenv.config()
 import type { Request, Response, NextFunction } from "express";
 import { db } from "../prisma/db.ts";
 import {xid, z} from 'zod';
+import jwt from 'jsonwebtoken';
+import type { jwtPayload } from './jwtAuth.ts';
+const {verify} = jwt;
 
 type Listing = NonNullable<
   Awaited<ReturnType<typeof db.orm.public.Listings.first>>
@@ -12,7 +17,8 @@ const newListingSchema = z.object({
     description : z.string().trim().min(1,"Missing Description").max(500, "Description is too long"),
     price : z.string().trim().min(1,"Missing Price"),
     picurl : z.string().trim().min(1, "Missing Picture URL"),
-    stock : z.number("Stock must be a number").positive("Stock must be larger than zero")
+    stock : z.number("Stock must be a number").positive("Stock must be larger than zero"),
+    userId : z.uuid()
 
 
 })
@@ -91,8 +97,16 @@ export async function getListings(req : Request<{ id: string }>, res : Response,
 export async function postListing(req : Request, res : Response, next : NextFunction) {
 
     const rawListing = req.body;
+    let token : jwtPayload;
+    try {
+    token = verify(req.cookies.token,process.env.SECRET!) as jwtPayload;
+    }
+    catch(err){
+       next(err)
+       return
+    }
 
-    const parsed = newListingSchema.safeParse(rawListing);
+    const parsed = newListingSchema.safeParse({...rawListing, userId : token.userId});
 
     if (!parsed.success){
 

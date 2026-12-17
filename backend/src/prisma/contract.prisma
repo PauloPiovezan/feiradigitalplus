@@ -2,7 +2,7 @@
 // Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
 
 model Listings {
-  id         Uuid                                  @id(map: "listings_pkey") @default(sql`gen_random_uuid()`)
+  id         Uuid                  @id(map: "listings_pkey") @default(sql`gen_random_uuid()`)
   title     String(storage: varchar, length: 100)
   description  String(storage: varchar, length: 500)
   price      Decimal(precision: 10, scale: 2)
@@ -10,6 +10,17 @@ model Listings {
   available Boolean                               @default(true)
   stock    Int                                   @default(0)
   listedat DateTime                               @default(now())
+  userId Uuid
+  user Users @relation(fields: [userId], references: [id])
 
   @@map("listings")
+}
+
+model Users {
+  id      Uuid @id(map: "users_pkey")  @default(sql`gen_random_uuid()`) 
+  username String @unique
+  password String
+
+  @@map("users")
+
 }

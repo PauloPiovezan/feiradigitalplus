@@ -14,7 +14,7 @@ export default function ListingSection({title} : {title : string}){
     const {data, isLoading, isError, error} = useQuery({
         queryKey: ['featured'],
         queryFn : async () => {
-            const res = await api.get('/listings', {params: {limit : 8}});
+            const res = await api.get('/api/listings', {params: {limit : 8}});
             return res.data;
         }   
     })

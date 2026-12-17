@@ -1,0 +1,68 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.listings",
+    "label": "Create table \"listings\"",
+    "summary": "Creates table \"listings\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "listings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"listings\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"listings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"listings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"listings\"",
+        "sql": "CREATE TABLE \"public\".\"listings\" (\n  \"available\" bool DEFAULT true NOT NULL,\n  \"description\" character varying(500) NOT NULL,\n  \"id\" uuid DEFAULT (gen_random_uuid()) NOT NULL,\n  \"listedat\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"picurl\" text,\n  \"price\" numeric(10,2) NOT NULL,\n  \"stock\" int4 DEFAULT 0 NOT NULL,\n  \"title\" character varying(100) NOT NULL,\n  CONSTRAINT \"listings_pkey\" PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"listings\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"listings\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"listings\""
+        }
+      }
+    ]
+  }
+]

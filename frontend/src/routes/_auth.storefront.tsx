@@ -3,7 +3,7 @@ import ListingSection from "@/components/ListingSection";
 import { CategoryButton } from "@/components/CategoryButton";
 import { Plus } from 'lucide-react'
 
-export const Route = createFileRoute('/storefront')({component : routeComponent})
+export const Route = createFileRoute('/_auth/storefront')({component : routeComponent})
 
      
 

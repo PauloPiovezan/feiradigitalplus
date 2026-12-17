@@ -6,7 +6,7 @@ import type { Listing } from "@/types/types";
 
 async function listingQuery(id : string){
 
-    const res = await api.get<Listing>(`/listings/${id}`);
+    const res = await api.get<Listing>(`/api/listings/${id}`);
 
     return res.data;
 
