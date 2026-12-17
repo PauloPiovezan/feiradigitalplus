@@ -53,8 +53,8 @@ export async function jwtAuthLogin(req : Request, res : Response, next : NextFun
                 const token = sign(payload, process.env.SECRET!, {expiresIn:"1h"})
                 res.status(200).cookie('token',token,{
                     httpOnly : true,
-                    secure: false,
-                    sameSite : 'lax',
+                    secure: true,
+                    sameSite : 'none',
                     maxAge: 3600000
                 }).send()
                 return

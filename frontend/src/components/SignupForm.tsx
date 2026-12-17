@@ -19,7 +19,6 @@ export function SignupForm(){
 
     async function signup(loginQuery : LoginQuery){
 
-    console.log("login attempt!")
     try{
     const res = await api.post('/auth/users', loginQuery)
         if (res.status == 201){
@@ -28,7 +27,6 @@ export function SignupForm(){
             
         }
     } catch(err){
-        console.log(err)
         if (isAxiosError(err)){
 
             setError({hasError: true, errorMessage : err.response?.data.err})
