@@ -3,6 +3,7 @@ import { ListingForm } from '@/components/ListingForm'
 import { useErrorPopup } from '@/context/GlobalErrorProvider'
 import { api } from '@/lib/api'
 import type { newListing } from '@/types/types'
+import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import axios from 'axios'
 import { useState } from 'react'
@@ -13,6 +14,7 @@ export const Route = createFileRoute('/_auth/newlisting')({
 })
 
 function RouteComponent() {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const [listing, setListing] = useState({ title: 'title', description : 'description', price : '0', stock : '0', picurl : 'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png'})
     const {setError} = useErrorPopup();
@@ -22,8 +24,8 @@ function RouteComponent() {
         
         const res = await api.post('/api/listings',{...listing, stock : listing.stock !== '' ? parseInt(listing.stock) : 0 });
         if (res.status == 201){
-
-            await navigate({to:'/storefront'})
+            queryClient.invalidateQueries({queryKey : ['section','Featured']})
+            navigate({to:'/storefront'})
 
         }
         }
@@ -52,7 +54,7 @@ function RouteComponent() {
     <div className="w-full h-12 bg-brand-green text-3xl text-brand-surface font-extrabold text-center"> FEIRA DIGITAL+ </div>
         <div className='flex flex-row gap-20 items-center'>
             
-            <ListingForm listing={listing} onChange={setListing} submit={submit}></ListingForm>
+            <ListingForm listing={listing} onChange={setListing} submit={submit} confirm='Create'></ListingForm>
             <div className='hidden lg:block'>
             <div className='mr-80 flex flex-col gap-4'>
             <span className='font-bold text-brand-green text-2xl'>Preview</span>

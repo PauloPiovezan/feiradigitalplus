@@ -21,7 +21,7 @@ function ensureNumber(rawValue:string) : string {
 
 
 
-export function ListingForm({listing, onChange, submit} : {listing: newListing, onChange : (listing : newListing) => void, submit : (listing : newListing) => void}){
+export function ListingForm({listing, onChange, submit, confirm} : {listing: newListing, onChange : (listing : newListing) => void, submit : (listing : newListing) => void, confirm : string}){
 //This function calls the setListing in the parent route to update the preview listing, visible only on desktop
     function handleChange(field : keyof Listing, value:string) {
 
@@ -45,7 +45,7 @@ export function ListingForm({listing, onChange, submit} : {listing: newListing, 
         <span className="text-left font-bold text-brand-green text-xl">Picture URL</span>
         <input className="bg-brand-bg" inputMode="url" onChange={(e) => handleChange("picurl",e.target.value)} value={listing.picurl}></input>
 
-        <button className="rounded-3xl bg-brand-muted lg:hover:bg-brand-green text-brand-surface" onClick = {() => {submit(listing)}}>Create</button>
+        <button className="rounded-3xl bg-brand-muted lg:hover:bg-brand-green text-brand-surface" onClick = {() => {submit(listing)}}>{confirm}</button>
 
 
 

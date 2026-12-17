@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { api } from "@/lib/api"
 import type { Listing } from "@/types/types";
+import { Link } from "@tanstack/react-router";
 
 
 
@@ -34,7 +35,9 @@ export default function ListingCard({id} : {id : string}){
             </div>
             <div className="flex flex-row w-full justify-between items-center border-t border-gray-200 pt-8">
                 <span className="text-brand-muted text-3xl">R${data?.price}</span>
+                <Link to={`/listing/${id}`}>
                 <button className="shrink-0 text-[24px] p-2 font-bold text-brand-surface bg-brand-muted rounded-3xl hover:bg-brand-green">Purchase</button>
+                </Link>
             </div>
         </div>
         </article>

@@ -22,11 +22,22 @@ const newListingSchema = z.object({
 
 
 })
+//Verify PUT request body
+const editListingSchema = z.object({
+
+    title : z.string().trim().min(1,"Missing Title").max(100, "Title is too long"),
+    description : z.string().trim().min(1,"Missing Description").max(500, "Description is too long"),
+    price : z.string().trim().min(1,"Missing Price"),
+    picurl : z.string().trim().min(1, "Missing Picture URL"),
+    stock : z.number("Stock must be a number").positive("Stock must be larger than zero")
+
+
+})
 
 const getListingQuerySchema = z.object({ limit: z.coerce.number().positive("Limit must be positive").min(2,"Limit must be at least 2") })
 
 //GET a single listing via it's id
-export async function getListing(req : Request<{ id: string }>, res : Response, next : NextFunction) : Promise<void>{
+export async function getListing(req : Request<{ id: string }>, res : Response, next : NextFunction){
     
     const { id } = req.params;
 
@@ -60,7 +71,7 @@ export async function getListing(req : Request<{ id: string }>, res : Response, 
     }
 }
 //GET a set amount of listings, will add sorting later.
-export async function getListings(req : Request<{ id: string }>, res : Response, next : NextFunction) : Promise<void>{
+export async function getListings(req : Request<{ id: string }>, res : Response, next : NextFunction){
     
 
 
@@ -131,7 +142,7 @@ export async function postListing(req : Request, res : Response, next : NextFunc
 
 }
 //DELETE a single listing based on it's id
-export async function deleteListing(req : Request<{ id: string }>, res : Response, next : NextFunction) : Promise<void>{
+export async function deleteListing(req : Request<{ id: string }>, res : Response, next : NextFunction){
     
     const { id } = req.params;
 
@@ -157,4 +168,42 @@ export async function deleteListing(req : Request<{ id: string }>, res : Respons
 
     }
 }
+//UPDATE a listing
+export async function editListing(req : Request<{ id: string }>, res : Response, next : NextFunction) : Promise<void>{
+    
+    const rawListing = req.body;
 
+    const parsed = editListingSchema.safeParse(rawListing);
+
+
+    const { id } = req.params;
+
+    if (!z.uuid().safeParse(id).success || !parsed.success){
+
+        res.status(400).json({err : "Invalid Listing ID!"});
+        return;
+
+    }
+    
+    try {
+
+    const listing : Listing | null = await db.orm.public.Listings.whereUnique({id : id}).update(parsed.data);
+    
+        if (!listing){
+
+            res.status(404).json({err : "Listing Not Found!"});
+            return;
+
+        }
+
+        res.status(204).json(listing);
+        return;
+
+    }
+
+    catch(err) {
+
+        next(err);
+
+    }
+}

@@ -7,15 +7,16 @@ export const Route = createFileRoute('/_auth')({
 
     try {
 
-      await api.get('/auth/verify',{withCredentials:true})
-      
+      const res = await api.get('/auth/verify',{withCredentials:true})
+      const {userId, username} = res.data
+      return {userId, username}
     }
     catch(err){
 
       throw redirect ({to : '/login'})
 
     }
-
+    
   }
 })
 

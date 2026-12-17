@@ -15,6 +15,8 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AuthIndexRouteImport } from './routes/_auth.index'
 import { Route as AuthNewlistingRouteImport } from './routes/_auth.newlisting'
 import { Route as AuthStorefrontRouteImport } from './routes/_auth.storefront'
+import { Route as AuthEditlistingIdRouteImport } from './routes/_auth.editlisting.$id'
+import { Route as AuthListingIdRouteImport } from './routes/_auth.listing.$id'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -45,6 +47,16 @@ const AuthStorefrontRoute = AuthStorefrontRouteImport.update({
   path: '/storefront',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthEditlistingIdRoute = AuthEditlistingIdRouteImport.update({
+  id: '/editlisting/$id',
+  path: '/editlisting/$id',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthListingIdRoute = AuthListingIdRouteImport.update({
+  id: '/listing/$id',
+  path: '/listing/$id',
+  getParentRoute: () => AuthRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute
@@ -52,6 +64,8 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/newlisting': typeof AuthNewlistingRoute
   '/storefront': typeof AuthStorefrontRoute
+  '/editlisting/$id': typeof AuthEditlistingIdRoute
+  '/listing/$id': typeof AuthListingIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -59,6 +73,8 @@ export interface FileRoutesByTo {
   '/newlisting': typeof AuthNewlistingRoute
   '/storefront': typeof AuthStorefrontRoute
   '/': typeof AuthIndexRoute
+  '/editlisting/$id': typeof AuthEditlistingIdRoute
+  '/listing/$id': typeof AuthListingIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -68,12 +84,28 @@ export interface FileRoutesById {
   '/_auth/newlisting': typeof AuthNewlistingRoute
   '/_auth/storefront': typeof AuthStorefrontRoute
   '/_auth/': typeof AuthIndexRoute
+  '/_auth/editlisting/$id': typeof AuthEditlistingIdRoute
+  '/_auth/listing/$id': typeof AuthListingIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/signup' | '/newlisting' | '/storefront'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/newlisting'
+    | '/storefront'
+    | '/editlisting/$id'
+    | '/listing/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/signup' | '/newlisting' | '/storefront' | '/'
+  to:
+    | '/login'
+    | '/signup'
+    | '/newlisting'
+    | '/storefront'
+    | '/'
+    | '/editlisting/$id'
+    | '/listing/$id'
   id:
     | '__root__'
     | '/_auth'
@@ -82,6 +114,8 @@ export interface FileRouteTypes {
     | '/_auth/newlisting'
     | '/_auth/storefront'
     | '/_auth/'
+    | '/_auth/editlisting/$id'
+    | '/_auth/listing/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -134,6 +168,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthStorefrontRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/editlisting/$id': {
+      id: '/_auth/editlisting/$id'
+      path: '/editlisting/$id'
+      fullPath: '/editlisting/$id'
+      preLoaderRoute: typeof AuthEditlistingIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/listing/$id': {
+      id: '/_auth/listing/$id'
+      path: '/listing/$id'
+      fullPath: '/listing/$id'
+      preLoaderRoute: typeof AuthListingIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
   }
 }
 
@@ -141,12 +189,16 @@ interface AuthRouteChildren {
   AuthNewlistingRoute: typeof AuthNewlistingRoute
   AuthStorefrontRoute: typeof AuthStorefrontRoute
   AuthIndexRoute: typeof AuthIndexRoute
+  AuthEditlistingIdRoute: typeof AuthEditlistingIdRoute
+  AuthListingIdRoute: typeof AuthListingIdRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthNewlistingRoute: AuthNewlistingRoute,
   AuthStorefrontRoute: AuthStorefrontRoute,
   AuthIndexRoute: AuthIndexRoute,
+  AuthEditlistingIdRoute: AuthEditlistingIdRoute,
+  AuthListingIdRoute: AuthListingIdRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)

@@ -12,7 +12,7 @@ export default function ListingSection({title} : {title : string}){
    const {setError} = useErrorPopup();
 
     const {data, isLoading, isError, error} = useQuery({
-        queryKey: ['featured'],
+        queryKey: ['section', title],
         queryFn : async () => {
             const res = await api.get('/api/listings', {params: {limit : 8}});
             return res.data;

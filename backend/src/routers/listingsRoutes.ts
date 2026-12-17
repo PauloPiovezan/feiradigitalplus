@@ -1,5 +1,6 @@
 import express, { Router } from 'express';
-import { deleteListing, getListing, getListings, postListing } from '../controllers/listings.ts';
+import { deleteListing, editListing, getListing, getListings, postListing } from '../controllers/listings.ts';
+import { jwtAuth } from '../middleware/jwtAuthMiddleware.ts';
 
 
 
@@ -12,4 +13,6 @@ listingRouter.get('/',getListings);
 
 listingRouter.post('/', postListing);
 
-listingRouter.delete('/:id', deleteListing);
+listingRouter.delete('/:id', jwtAuth, deleteListing);
+
+listingRouter.put('/:id', jwtAuth, editListing);
