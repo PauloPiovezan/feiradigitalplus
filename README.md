@@ -1,6 +1,6 @@
 # FEIRA DIGITAL +
 ### Currently MVP
-#### ver 0.0.3
+#### ver 0.0.4
 ---
 ## Current Features :
 - Storefront page 
