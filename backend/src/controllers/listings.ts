@@ -18,6 +18,7 @@ const newListingSchema = z.object({
     price : z.string().trim().min(1,"Missing Price"),
     picurl : z.string().trim().min(1, "Missing Picture URL"),
     stock : z.number("Stock must be a number").positive("Stock must be larger than zero"),
+    category : z.enum(["food", "plants", "gifts", "crafts", "clothing", "other","all"]),
     userId : z.uuid()
 
 
@@ -29,12 +30,17 @@ const editListingSchema = z.object({
     description : z.string().trim().min(1,"Missing Description").max(500, "Description is too long"),
     price : z.string().trim().min(1,"Missing Price"),
     picurl : z.string().trim().min(1, "Missing Picture URL"),
-    stock : z.number("Stock must be a number").positive("Stock must be larger than zero")
+    stock : z.number("Stock must be a number").positive("Stock must be larger than zero"),
+    category : z.enum(["food", "plants", "gifts", "crafts", "clothing", "other", "all"])
 
 
 })
 
-const getListingQuerySchema = z.object({ limit: z.coerce.number().positive("Limit must be positive").min(2,"Limit must be at least 2") })
+const getListingQuerySchema = z.object({
+    limit: z.coerce.number().positive("Limit must be positive").min(2,"Limit must be at least 2"),
+    sortBy : z.string(),
+    category : z.string().optional(),
+})
 
 //GET a single listing via it's id
 export async function getListing(req : Request<{ id: string }>, res : Response, next : NextFunction){
@@ -70,7 +76,7 @@ export async function getListing(req : Request<{ id: string }>, res : Response, 
 
     }
 }
-//GET a set amount of listings, will add sorting later.
+//GET a set amount of listings with sorting.
 export async function getListings(req : Request<{ id: string }>, res : Response, next : NextFunction){
     
 
@@ -83,10 +89,28 @@ export async function getListings(req : Request<{ id: string }>, res : Response,
     }
 
     try {
+    const {limit, sortBy, category} = result.data
 
-    const listings : Listing[] | null = await db.orm.public.Listings.limit(result.data.limit).all();
+    const query = category === "all" ? db.orm.public.Listings : db.orm.public.Listings.where({category : category})
+
+    let listings : Listing[]
+    
+    switch(sortBy) {
+    case "new" :
+    listings = await query.orderBy((l) => (l.listedat.desc())).limit(limit).all();
+    break;
+
+    case "deals" :
+    listings = await query.orderBy((l) => (l.price.asc())).limit(limit).all();
+    break;
+
+    default : 
+    listings = await query.limit(limit).all();
+
+    break;
+    }
         //console.log(result.data.limit)
-        if (!listings){
+        if (listings.length == 0){
 
             res.status(404).json({err : "Listings Not Found!"});
             return;

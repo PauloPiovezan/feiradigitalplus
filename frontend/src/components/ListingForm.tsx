@@ -7,7 +7,7 @@ function ensurePrice(rawValue:string) : string{
     const numeric = rawValue.trim().replace(/[^0-9.]/g,'');
     const parts = numeric.split('.');
     const formatted = parts.length > 1 ? `${parts[0] || 0}.${parts[1].slice(0,2)}` : parts[0]
-    const capped = formatted.length < 10 ? formatted : formatted.slice(0,10)
+    const capped = formatted.length < 8 ? formatted : formatted.slice(0,8)
     return capped;
 }
 
@@ -44,7 +44,15 @@ export function ListingForm({listing, onChange, submit, confirm} : {listing: new
         <input className="bg-brand-bg" inputMode="numeric" onChange={(e) => handleChange("stock",ensureNumber(e.target.value))} value={listing.stock}></input>
         <span className="text-left font-bold text-brand-green text-xl">Picture URL</span>
         <input className="bg-brand-bg" inputMode="url" onChange={(e) => handleChange("picurl",e.target.value)} value={listing.picurl}></input>
-
+        <span className="text-left font-bold text-brand-green text-xl">Category</span>
+        <select className="bg-brand-bg" value={listing.category} onChange={(e) => handleChange("category",e.target.value)}>
+            <option value="food">Food</option>
+            <option value="plants">Plants</option>
+            <option value="gifts">Gifts</option>
+            <option value="crafts">Crafts</option>
+            <option value="clothing">Clothing</option>
+            <option value="other">Other</option>
+        </select>
         <button className="rounded-3xl bg-brand-muted lg:hover:bg-brand-green text-brand-surface" onClick = {() => {submit(listing)}}>{confirm}</button>
 
 

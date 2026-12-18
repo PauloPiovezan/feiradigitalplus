@@ -1,11 +1,10 @@
 import ListingCardPreview from '@/components/ListingCardPreview'
 import { ListingForm } from '@/components/ListingForm'
 import { useErrorPopup } from '@/context/GlobalErrorProvider'
-import { api } from '@/lib/api'
+import { api, getApiError } from '@/lib/api'
 import type { newListing } from '@/types/types'
 import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import axios from 'axios'
 import { useState } from 'react'
 
 
@@ -16,7 +15,7 @@ export const Route = createFileRoute('/_auth/newlisting')({
 function RouteComponent() {
     const queryClient = useQueryClient();
     const navigate = useNavigate();
-    const [listing, setListing] = useState({ title: 'title', description : 'description', price : '0', stock : '0', picurl : 'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png'})
+    const [listing, setListing] = useState({ title: 'title', description : 'description', price : '0', stock : '0', picurl : 'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png', category : "other"})
     const {setError} = useErrorPopup();
     async function submit(listing : newListing){
         
@@ -24,26 +23,15 @@ function RouteComponent() {
         
         const res = await api.post('/api/listings',{...listing, stock : listing.stock !== '' ? parseInt(listing.stock) : 0 });
         if (res.status == 201){
-            queryClient.invalidateQueries({queryKey : ['section','Featured']})
+            queryClient.invalidateQueries({queryKey : ['section']})
             navigate({to:'/storefront'})
 
         }
         }
         catch(err){
-            if (axios.isAxiosError(err)){
             
-            if (err.status == 404){
-                
-                setError({hasError: true, errorMessage :"Lost connection to server"});
-                
-            }
-            else {
-            setError({hasError: true, errorMessage : err.response?.data?.err || "Lost connection to server"}); 
-                }
-            }
-            else{
-                setError({hasError: true, errorMessage :"An Error Occured!"});
-            }
+            setError({hasError : true, errorMessage : getApiError(err)})
+
         }
     }
 

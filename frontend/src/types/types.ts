@@ -6,6 +6,7 @@ export interface Listing{
     picurl : string,
     available : boolean,
     stock : string,
+    category : string,
 
 }
 
@@ -15,5 +16,6 @@ export interface newListing{
     price : string,
     picurl : string,
     stock : string,
+    category : string,
 
 }

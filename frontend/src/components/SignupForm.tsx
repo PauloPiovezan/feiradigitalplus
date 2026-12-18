@@ -1,7 +1,6 @@
 import { useErrorPopup } from "@/context/GlobalErrorProvider";
-import { api } from "@/lib/api";
+import { api, getApiError } from "@/lib/api";
 import { Link, useNavigate } from "@tanstack/react-router"
-import { isAxiosError } from "axios";
 import { useState } from "react"
 
 interface LoginQuery {
@@ -27,13 +26,10 @@ export function SignupForm(){
             
         }
     } catch(err){
-        if (isAxiosError(err)){
-
-            setError({hasError: true, errorMessage : err.response?.data.err})
         
-        }else {
-        setError({hasError: true, errorMessage : "Login error!"})
-        }
+
+        setError({hasError: true, errorMessage : getApiError(err)})
+    
     }
         
     
@@ -44,6 +40,7 @@ export function SignupForm(){
     const [password, setPassword] = useState('')
     return(
         <div className="bg-brand-surface mx-6 lg:mx-144 my-48 flex-1 flex flex-col gap-18 p-8">
+            <h3 className="text-center text-3xl text-brand-green">Sign Up</h3>
             <div className="flex flex-col gap-4">
             <span className="text-left font-bold text-brand-green text-xl">User Name</span>
             <input className="bg-brand-bg" maxLength={100} onChange={(e) => setUsername(e.target.value)} value={username}></input>

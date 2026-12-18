@@ -1,4 +1,4 @@
-import { api } from "@/lib/api"
+import { api, getApiError } from "@/lib/api"
 import { useQuery } from "@tanstack/react-query"
 import { useState } from "react"
 import { OkPopup } from "./OkPopup";
@@ -15,17 +15,13 @@ export function Listing({id, userId} : {id : string, userId : string}){
     const [deletePopup, setDeletePopup] = useState(false);
 
     async function deleteListing(){
-
-        const res = await api.delete(`/api/listings/${id}`)
-
-        if (res.status == 204){
-        
+        try{
+            await api.delete(`/api/listings/${id}`)
             navigate({to : '/storefront'})
-
         }
-        else {
+        catch(err) {
             setDeletePopup(false);
-            setError({errorMessage : "Error Deleting Listing!", hasError : true})
+            setError({ hasError : true, errorMessage : getApiError(err)})
 
         }
     }

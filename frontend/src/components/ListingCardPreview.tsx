@@ -12,8 +12,11 @@ export default function ListingCardPreview({listing} : {listing : newListing}){
             <img className = "block w-92 h-full object-cover" src={listing.picurl}/>
         </div>
         <div className="bg-brand-surface flex flex-col items-start p-4 h-48 border gap-5 border-gray-200 rounded-b-3xl w-full">
-            <div className="flex flex-col ">
-            <h3 className="text-left line-clamp-1 w-full max-w-2/3 text-brand-green font-bold">{listing.title}</h3>
+            <div className="flex flex-col w-full">
+            <div className="flex flex-row gap-2 justify-between">
+                <h3 className="text-left line-clamp-1 max-w-30 text-brand-green font-bold">{listing.title}</h3>
+                <h3 className="text-brand-surface bg-brand-green rounded-3xl p-1 font-bold">{listing.category}</h3>
+            </div>
             <p className="text-left line-clamp-1 w-full max-w-2/3 text-brand-muted">{listing.description}</p>
             </div>
             <div className="flex flex-row w-full justify-between items-center border-t border-gray-200 pt-8">

@@ -44,6 +44,7 @@ export function LoginForm(){
     const [password, setPassword] = useState('')
     return(
         <div className="bg-brand-surface mx-6 lg:mx-144 my-48 flex-1 flex flex-col gap-18 p-8">
+            <h3 className="text-center text-3xl text-brand-green">Log In</h3>
             <div className="flex flex-col gap-4">
             <span className="text-left font-bold text-brand-green text-xl">User Name</span>
             <input className="bg-brand-bg" maxLength={100} onChange={(e) => setUsername(e.target.value)} value={username}></input>

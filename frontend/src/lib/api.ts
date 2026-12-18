@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 //Custom axios instance
 export const api = axios.create({
 
@@ -6,3 +6,18 @@ export const api = axios.create({
     withCredentials : true
 
 })
+
+
+export function getApiError(err : unknown){
+
+    if (isAxiosError(err)){
+    
+        return err.response?.data.err ? err.response.data.err : "Unexpected Error!" 
+            
+    }else {
+        return "Unexpected error!"
+    }
+
+}
+
+

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'e285c254d05dda8b00da8c13e5e1c9dfa6dc355fa8eced4f67d2d44d2b51ca63'>;
+  StorageHashBase<'f5438803c8b67936ed9e37c88aae8333f1522141482873ceccfd56807a5d46dd'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
@@ -305,6 +305,7 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 export namespace Models {
   export type public_Listings = {
     available: FieldOutputTypes['public']['Listings']['available'];
+    category: FieldOutputTypes['public']['Listings']['category'];
     description: FieldOutputTypes['public']['Listings']['description'];
     id: FieldOutputTypes['public']['Listings']['id'];
     listedat: FieldOutputTypes['public']['Listings']['listedat'];
@@ -359,6 +360,12 @@ type ContractBase = Omit<
                     readonly kind: 'literal';
                     readonly value: DefaultLiteralValue<'pg/bool@1', true>;
                   };
+                  readonly many: false;
+                };
+                readonly category: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly description: {
@@ -502,6 +509,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
               };
+              readonly category: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly description: {
                 readonly nullable: false;
                 readonly type: {
@@ -570,6 +581,7 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly available: { readonly column: 'available' };
+                readonly category: { readonly column: 'category' };
                 readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly listedat: { readonly column: 'listedat' };

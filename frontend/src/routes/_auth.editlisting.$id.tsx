@@ -1,7 +1,7 @@
 import ListingCardPreview from '@/components/ListingCardPreview';
 import { ListingForm } from '@/components/ListingForm';
 import { useErrorPopup } from '@/context/GlobalErrorProvider';
-import { api } from '@/lib/api';
+import { api, getApiError } from '@/lib/api';
 import type { newListing } from '@/types/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
@@ -65,21 +65,10 @@ function RouteComponent() {
         catch(err){
             if (axios.isAxiosError(err)){
             
-            if (err.status == 404){
-                
-                setError({hasError: true, errorMessage :"Lost connection to server"});
-                
-            }
-            else {
-            setError({hasError: true, errorMessage : err.response?.data?.err || "Lost connection to server"}); 
-                }
-            }
-            else{
-                setError({hasError: true, errorMessage :"An Error Occured!"});
-            }
+            setError({hasError : true, errorMessage : getApiError(err)})
         }
     }
-
+}
   return (
        
 

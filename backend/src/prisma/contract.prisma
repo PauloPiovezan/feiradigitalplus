@@ -10,6 +10,7 @@ model Listings {
   available Boolean                               @default(true)
   stock    Int                                   @default(0)
   listedat DateTime                               @default(now())
+  category String
   userId Uuid
   user Users @relation(fields: [userId], references: [id])
 
